@@ -1,0 +1,28 @@
+# Render Blueprint for the StayFinder API (https://render.com/docs/blueprint-spec).
+# In Render: New > Blueprint > pick this repo. You will be asked for the values
+# marked `sync: false`; they are never stored in this file.
+services:
+  - type: web
+    name: stayfinder-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI # your Atlas connection string
+        sync: false
+      - key: JWT_SECRET # Render generates a long random value for you
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL # your Vercel URL, e.g. https://stayfinder.vercel.app (https, no trailing slash)
+        sync: false
+      - key: TRUST_PROXY # browser → Vercel → Render → Express = 2 proxy hops
+        value: "2"

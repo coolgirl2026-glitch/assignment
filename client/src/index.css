@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Tailwind v4 turns each variable into utilities, e.g.
+ *   --color-ink   → text-ink, bg-ink, border-ink
+ *   --shadow-card → shadow-card
+ * Changing a colour here updates it everywhere.
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #0f1b2d;          /* deep navy: headings & primary text */
+  --color-ink-soft: #2b3a52;
+  --color-muted: #5b6576;        /* secondary text */
+  --color-subtle: #8a94a3;       /* tertiary text, placeholders */
+  --color-line: #e6e8ec;         /* borders */
+  --color-surface: #f7f8fa;      /* soft neutral backgrounds */
+  --color-surface-2: #eef1f4;
+
+  --color-brand: #1f7a5c;        /* emerald accent */
+  --color-brand-dark: #17604a;
+  --color-brand-50: #ecf6f1;
+  --color-brand-100: #d3ebe0;
+
+  --color-warn: #a15c07;         /* demo / unverified badges */
+  --color-warn-50: #fdf4e3;
+  --color-danger: #b42318;
+  --color-danger-50: #fef1f0;
+
+  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 4px 16px rgb(15 27 45 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(15 27 45 / 0.05), 0 12px 32px rgb(15 27 45 / 0.10);
+  --shadow-float: 0 8px 40px rgb(15 27 45 / 0.12);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+  /* Visible keyboard focus everywhere, without an outline on mouse click */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+/* Reusable building blocks. @utility (Tailwind v4) lets them be combined with
+   @apply and with variants, e.g. "btn-primary w-full". */
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:border-ink-soft/30 hover:bg-surface;
+}
+
+@utility btn-ghost {
+  @apply btn text-ink-soft hover:bg-surface;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-subtle transition-colors hover:border-ink-soft/30 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
+}
+
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white shadow-card;
+}
